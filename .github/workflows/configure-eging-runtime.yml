@@ -210,6 +210,9 @@ jobs:
 
           health_status="$(curl --silent --output /tmp/health.json --write-out '%{http_code}' "$BASE/health.php")"
           [[ "$health_status" == "200" ]] || { echo "Health endpoint returned $health_status"; exit 1; }
-          grep -Fq '"ok":true' /tmp/health.json
+          if ! jq -es 'length == 1 and (.[0] | .ok == true and .app == "eging-gear-lab" and .db == "ok")' /tmp/health.json >/dev/null 2>&1; then
+            echo "::error::Eging CMS database is not ready. Check the dedicated database configuration."
+            exit 1
+          fi
 
           echo "Eging runtime config is uploaded. Run /admin/install.php after admin login to initialize schema."
