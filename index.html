@@ -54,19 +54,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 30px;displa
 .menu-btn span{width:24px;height:2px;background:var(--blue);display:block;transition:all 0.3s;}
 .mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(2,4,8,0.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:20px 30px;z-index:999;flex-direction:column;gap:10px;}
 .mobile-menu.open{display:flex;}.mobile-menu .sub-link{display:block;text-align:center;padding:12px;}
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:100px 30px 60px;text-align:center;}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 30%,rgba(0,100,200,0.08) 0%,transparent 70%),radial-gradient(ellipse 60% 40% at 20% 70%,rgba(0,200,255,0.04) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 70%,rgba(0,80,180,0.04) 0%,transparent 60%);}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,170,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,170,255,0.04) 1px,transparent 1px);background-size:50px 50px;perspective:500px;transform:rotateX(30deg) scale(2);transform-origin:50% 100%;opacity:0.5;}
-.hero-visual{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;perspective:1000px;overflow:hidden;}
-.hero-visual img{width:min(1100px,150vw);max-width:none;opacity:0.24;mix-blend-mode:screen;transform-style:preserve-3d;will-change:transform,opacity;animation:heroDepth 18s ease-in-out infinite alternate;filter:drop-shadow(0 10px 26px rgba(0,170,255,0.08));}
-@keyframes heroDepth{0%{transform:translate3d(-1.8%,-0.8%,18px) rotateX(2.2deg) rotateY(-3deg) scale(1.04);opacity:0.20;}50%{transform:translate3d(0.8%,0.6%,42px) rotateX(-1deg) rotateY(1.8deg) scale(1.07);opacity:0.26;}100%{transform:translate3d(1.8%,-0.2%,22px) rotateX(1.4deg) rotateY(3deg) scale(1.04);opacity:0.22;}}
-@media(max-width:768px){.hero-visual{perspective:800px;}.hero-visual img{width:min(900px,220vw);opacity:0.18;animation-duration:22s;}}
-@media(prefers-reduced-motion:reduce){.hero-visual img{animation:none;transform:none;opacity:0.20;}}
-.particles{position:absolute;inset:0;overflow:hidden;}.particle{position:absolute;width:2px;height:2px;background:var(--blue);border-radius:50%;animation:float linear infinite;opacity:0;}@keyframes float{0%{transform:translateY(100vh) translateX(0);opacity:0;}10%{opacity:0.6;}90%{opacity:0.6;}100%{transform:translateY(-100px) translateX(50px);opacity:0;}}
-.hero-content{position:relative;z-index:2;max-width:900px;}.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.35em;color:var(--cyan);margin-bottom:30px;padding:8px 20px;border:1px solid rgba(0,255,238,0.2);background:rgba(0,255,238,0.03);animation:fadeUp 0.8s ease both;}.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 1.5s ease infinite;}@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
-.hero-title{font-family:'Orbitron',monospace;font-size:clamp(2.2rem,8vw,6.5rem);font-weight:900;line-height:1;letter-spacing:0.05em;margin-bottom:25px;animation:fadeUp 0.8s ease 0.1s both;}.hero-title .t1{color:var(--white);display:block;}.hero-title .t2{color:transparent;-webkit-text-stroke:1px var(--blue);display:block;margin-top:5px;}.hero-title .t3{color:var(--blue);display:block;margin-top:5px;}
-.hero-desc{font-size:clamp(0.85rem,2vw,1rem);color:var(--gray);line-height:2;font-weight:300;max-width:600px;margin:0 auto 50px;animation:fadeUp 0.8s ease 0.2s both;}.hero-btns{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.3s both;}.btn-p{padding:16px 45px;background:var(--blue);color:#020408;font-family:'Orbitron',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-decoration:none;transition:all 0.3s;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));}.btn-p:hover{background:var(--cyan);box-shadow:0 0 30px rgba(0,255,238,0.3);}.btn-s{padding:16px 35px;border:1px solid var(--border);color:var(--gray);font-family:'Share Tech Mono',monospace;font-size:0.72rem;letter-spacing:0.15em;text-decoration:none;transition:all 0.3s;}.btn-s:hover{border-color:var(--blue);color:var(--blue);}
-.hero-counters{display:flex;gap:0;justify-content:center;margin-top:80px;border-top:1px solid var(--border);padding-top:50px;animation:fadeUp 0.8s ease 0.4s both;}.counter-item{flex:1;max-width:180px;text-align:center;padding:0 20px;border-right:1px solid var(--border);}.counter-item:last-child{border-right:none;}.c-num{font-family:'Orbitron',monospace;font-size:2.5rem;font-weight:700;color:var(--blue);display:block;line-height:1;margin-bottom:8px;}.c-label{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--gray);}
+.btn-p{padding:16px 45px;background:var(--blue);color:#020408;font-family:'Orbitron',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-decoration:none;transition:all 0.3s;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));}.btn-p:hover{background:var(--cyan);box-shadow:0 0 30px rgba(0,255,238,0.3);}.btn-s{padding:16px 35px;border:1px solid var(--border);color:var(--gray);font-family:'Share Tech Mono',monospace;font-size:0.72rem;letter-spacing:0.15em;text-decoration:none;transition:all 0.3s;}.btn-s:hover{border-color:var(--blue);color:var(--blue);}
+.counter-item{flex:1;max-width:180px;text-align:center;padding:0 20px;border-right:1px solid var(--border);}.counter-item:last-child{border-right:none;}.c-num{font-family:'Orbitron',monospace;font-size:2.5rem;font-weight:700;color:var(--blue);display:block;line-height:1;margin-bottom:8px;}.c-label{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--gray);}
 .section{padding:100px 30px;max-width:1100px;margin:0 auto;}.s-label{font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:0.4em;color:var(--blue);display:flex;align-items:center;gap:12px;margin-bottom:15px;}.s-label::before{content:'';width:20px;height:1px;background:var(--blue);}.s-title{font-family:'Orbitron',monospace;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;letter-spacing:0.05em;margin-bottom:15px;line-height:1.1;}.s-desc{font-size:0.88rem;color:var(--gray);line-height:1.9;max-width:480px;font-weight:300;margin-bottom:60px;}
 .service-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px;background:var(--border);}.service-card{background:var(--bg2);padding:40px 30px;position:relative;overflow:hidden;transition:all 0.4s;cursor:default;}.service-card[href]{text-decoration:none;color:inherit;cursor:pointer;}.service-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,170,255,0.04) 0%,transparent 60%);opacity:0;transition:opacity 0.4s;}.service-card:hover{background:var(--card);}.service-card:hover::after{opacity:1;}.service-card::before{content:'';position:absolute;top:0;left:0;width:0;height:2px;background:linear-gradient(to right,var(--blue),var(--cyan));transition:width 0.4s;}.service-card:hover::before{width:100%;}.s-num{font-family:'Orbitron',monospace;font-size:0.6rem;letter-spacing:0.3em;color:rgba(0,170,255,0.3);margin-bottom:20px;display:block;}.s-icon{width:42px;height:42px;margin-bottom:20px;display:flex;align-items:center;justify-content:center;color:var(--blue);}.s-icon svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(0,170,255,0.10));transition:transform .3s ease,stroke .3s ease}.service-card:hover .s-icon svg{transform:translateY(-2px);stroke:var(--cyan)}.service-card h3{font-family:'Orbitron',monospace;font-size:0.88rem;letter-spacing:0.08em;color:var(--white);margin-bottom:12px;font-weight:700;}.service-card p{font-size:0.78rem;color:var(--gray);line-height:1.9;font-weight:300;}.s-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;}.s-tag{font-family:'Share Tech Mono',monospace;font-size:0.58rem;padding:3px 8px;border:1px solid rgba(0,170,255,0.15);color:rgba(0,170,255,0.5);letter-spacing:0.1em;}
 .divider{width:100vw;margin-left:calc(-50vw + 50%);height:1px;background:linear-gradient(to right,transparent,var(--blue),transparent);opacity:0.2;}.sites-section{width:100vw;margin-left:calc(-50vw + 50%);background:var(--bg2);padding:100px 30px;}.sites-inner{max-width:1100px;margin:0 auto;}.sites-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}.site-card{border:1px solid var(--border);position:relative;overflow:hidden;transition:all 0.4s;text-decoration:none;display:block;}.site-card:hover{border-color:var(--blue);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,0.3);}.site-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--blue),var(--cyan));transform:scaleX(0);transition:transform 0.4s;z-index:2;}.site-card:hover::before{transform:scaleX(1);}.site-visual{aspect-ratio:16/9;overflow:hidden;background:#020408;border-bottom:1px solid var(--border);}.site-visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}.site-card:hover .site-visual img{transform:scale(1.04);}.site-body{padding:28px 28px 36px;}.site-logo{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:12px;display:block;}.site-url{font-family:'Share Tech Mono',monospace;font-size:0.62rem;color:var(--blue);letter-spacing:0.15em;margin-bottom:20px;display:block;}.site-card p{font-size:0.8rem;color:var(--gray);line-height:1.8;font-weight:300;}.site-arrow{position:absolute;top:14px;right:14px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--gray);background:rgba(2,4,8,0.55);border:1px solid var(--border);border-radius:50%;transition:all 0.3s;z-index:2;}.site-card:hover .site-arrow{color:var(--blue);border-color:var(--blue);transform:translate(2px,-2px);}
@@ -78,13 +67,151 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:50px 30p
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fi{opacity:1!important;transform:none!important;transition:none!important}.scanline,.particle,.logo-mark::before,.hero-badge::before,.line-float{animation:none!important}}
 @media(max-width:768px){body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}.service-card p{font-size:0.85rem}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"RSS7 AI Works","url":"https://rss7.net","description":"AIと最新技術で、あなたのビジネスを変える。大阪発のAI×デジタル総合制作スタジオ。","address":{"@type":"PostalAddress","addressRegion":"大阪府","addressCountry":"JP"},"sameAs":["https://bitframe.rss7.net","https://kiseki.rss7.net"],"serviceType":["ホームページ制作","アプリ開発","AI動画CM制作","AI導入コンサルティング","AI自動化代行","自分史・終活ビデオ","SNS運用代行","AI楽曲制作","LINE公式設定"]}</script>
+<style>:root{--edge:clamp(32px,6.3vw,160px);--gray:#9fbbd5;--mono:'Share Tech Mono',monospace;--display:Orbitron,'Arial Black',Arial,sans-serif}
+html{scroll-padding-top:70px}
+body::before{display:none}
+body{background:#02050b}
+header{padding:16px clamp(22px,4.2vw,120px);height:78px;background:linear-gradient(#01050ee6,transparent);backdrop-filter:none;border:0;transition:background .25s}
+header.solid,.mobile-menu{background:rgba(2,6,14,.96);backdrop-filter:blur(14px)}
+.logo{font-family:var(--display);gap:9px;font-size:18px;letter-spacing:.065em}
+.logo-mark{margin-right:5px;width:35px;height:35px;border-width:1px}
+.logo-mark:before{display:none}
+.desktop-links{display:flex;margin-left:auto;gap:clamp(24px,3vw,60px);margin-right:40px}
+.desktop-links a,.down{font:400 13px var(--mono);letter-spacing:.16em;color:#e5f2ff;text-decoration:none;text-shadow:0 1px 4px #020716}
+.desktop-links a:hover,.down:hover{color:var(--cyan)}
+.menu-btn{height:44px;width:44px;align-items:center;justify-content:center;margin-right:-9px}
+.menu-btn span{height:1.5px;background:var(--white)}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{top:77px;max-height:calc(100svh - 77px);overflow:auto}
+.mobile-menu .sub-link{font-size:13px}
+.hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:110px var(--edge) 115px;background:#02050b}
+#art{position:absolute;z-index:-2;inset:0 0 0 23%;background:radial-gradient(ellipse at 66% 40%,#104f83 0,#061831 35%,#02050b 70%)}
+#screen{position:absolute;width:100%;height:100%;inset:0;display:block}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#02050b 0 23%,rgba(2,5,11,.85) 30%,rgba(2,5,11,.35) 46%,transparent 63%),linear-gradient(0deg,#02050b 0%,rgba(2,5,11,.4) 13%,transparent 32%,transparent 80%,#02050b9e 100%)}
+.hero-content{max-width:min(49vw,830px);position:relative}
+.hero-badge{display:flex;align-items:center;gap:14px;color:#8adfff;font:400 clamp(11px,.96vw,16px) var(--mono);letter-spacing:.19em;margin-bottom:26px}
+.hero-badge span{height:1px;width:34px;background:currentColor;opacity:.62}
+.hero-title{font-family:var(--display);font-weight:900;line-height:.998;letter-spacing:0;font-size:clamp(60px,min(6.7vw,10.7vh),152px);color:#f1f8ff}
+.hero-title span{display:block;white-space:nowrap}
+.hero-title .t2{color:transparent;-webkit-text-stroke:1.35px #48bdff}
+.hero-title .t3{color:var(--blue)}
+.hero-desc{width:min(98%,37vw,520px);font:400 clamp(13px,1.05vw,17px)/1.94 'Noto Sans JP',sans-serif;color:#c7daec;margin:24px 0 30px;letter-spacing:.025em;line-break:strict;text-shadow:0 1px 5px #02050b}
+.hero-btns{display:flex;gap:15px}
+.hero-btns a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 clamp(21px,2.4vw,62px);font:700 14px 'Noto Sans JP',sans-serif;letter-spacing:.055em}
+.hero-btns .btn-s{border-color:#89c7f47a;background:#03132459;color:#e4f4ff}
+.hero-btns .btn-s:hover{border-color:var(--blue);color:#8ce4ff}
+.foot{display:flex;align-items:center;justify-content:space-between;position:absolute;bottom:26px;left:var(--edge);right:max(9vw,106px)}
+#scenes,.down{display:flex;align-items:center;gap:4px}
+#scenes[hidden]{display:none}
+.foot svg{height:18px;width:18px;stroke:currentColor;stroke-width:1.65;fill:none}
+.down{font-size:12px;gap:10px;letter-spacing:.25em;color:#a3bad0}
+.down svg{stroke:var(--blue);height:23px}
+#scenes button,#scenes a{color:var(--white);background:transparent;cursor:pointer;display:grid;place-items:center;border:none;width:42px;height:44px}
+#scenes button:hover,#scenes a:hover,#scenes button:focus-visible{color:var(--cyan)}
+.readout{font:400 13px var(--mono);letter-spacing:.13em;display:flex;gap:14px;align-items:center;justify-content:center;min-width:148px}
+.readout b{color:#5dcaff;font-weight:400}
+.line-float{height:48px;width:48px;bottom:24px;right:25px;animation:none;box-shadow:0 3px 18px #00162d66}
+.line-float svg{width:25px;height:25px}
+.line-float-label{right:56px}
+.hero-counters{border-block:1px solid var(--border);display:flex;justify-content:center;gap:3vw;padding:36px var(--edge);background:var(--bg2)}
+.hero-counters .counter-item{max-width:240px;min-width:0;display:grid;align-content:center;gap:5px}
+.hero-counters .c-num{font:700 clamp(23px,2.4vw,46px) var(--display);margin:0}
+.s-title,.cta-title{overflow-wrap:anywhere}
+.service-grid,.sites-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+@media(max-width:990px){
+ .desktop-links{display:none}
+ .hero-title{font-size:6.9vw}.hero-desc{width:100%}.hero-btns a{font-size:13px;padding:0 18px}.hero-btns{gap:10px}
+ .hero-badge{letter-spacing:.12em}
+}
+@media(max-width:760px),(max-aspect-ratio: 4/5){
+ :root{--edge:6vw}
+ header{height:64px;padding:8px var(--edge)}.mobile-menu{top:63px;max-height:calc(100svh - 63px)}
+ .desktop-links{display:none}
+ .logo{font-size:15px;gap:7px}.logo-mark{width:29px;height:29px}
+ .hero{justify-content:flex-end;padding:clamp(218px,35svh,530px) var(--edge) calc(86px + env(safe-area-inset-bottom))}
+ #art{inset:0 0 auto;height:61%}
+ .hero:before{background:linear-gradient(0deg,#02050b 0 39%,rgba(2,5,11,.77) 47%,transparent 68%,#02050b18 80%,#02050bab 100%)}
+ .hero-content{max-width:100%}
+ .hero-badge{font-size:11px;gap:10px;margin-bottom:14px;letter-spacing:.16em;text-shadow:0 1px 6px #000}
+ .hero-badge span{width:24px}
+ .hero-title{font-size:clamp(42px,min(12.25vw,6.6svh),90px);line-height:1.04}
+ .hero-desc{font-size:clamp(13px,3.32vw,16px);line-height:1.83;margin:16px 0 21px;text-wrap:pretty}
+ .hero-btns{gap:12px}.hero-btns a{flex:1;min-height:48px;padding:0 6px;font-size:clamp(12px,3.27vw,15px)}
+ .foot{bottom:calc(13px + env(safe-area-inset-bottom));left:calc(var(--edge) - 10px);right:78px}
+ .down{display:none}
+ #scenes{width:100%;max-width:380px;gap:0;justify-content:space-between}
+ .readout{font-size:11px;min-width:0;gap:7px;letter-spacing:.04em}
+ #scenes button,#scenes a{width:clamp(32px,10vw,44px)}
+ .line-float{bottom:calc(14px + env(safe-area-inset-bottom));right:var(--edge);width:42px;height:42px}
+ .hero-counters{padding:25px 3vw;gap:0}.hero-counters .counter-item{padding:0 2px}.hero-counters .c-label{font-size:9px;letter-spacing:.05em}
+}
+@media(max-height:535px) and (orientation:landscape){
+ .hero{justify-content:center;min-height:540px;padding:83px 5vw 80px}
+ #art{inset:0 0 0 23%;height:100%}
+ .hero:before{background:linear-gradient(90deg,#02050b 23%,#02050bb0 42%,transparent 80%),linear-gradient(0deg,#02050b 0%,transparent 20%)}
+ .hero-content{width:54%;max-width:54%}.hero-title{font-size:48px}.hero-desc{font-size:12px;margin:12px 0}
+ .hero-btns a{font-size:12px;min-height:45px;padding:0 6px;flex:1}
+ .foot{bottom:10px}.hero-badge{margin-bottom:12px}
+}
+@media(max-height:535px) and (orientation:landscape) and (min-width:620px){
+ header{height:55px;padding:5px 5vw}.mobile-menu{top:55px;max-height:calc(100svh - 55px)}
+ .hero{min-height:100svh;padding:59px 5vw 56px}
+ .hero-title{font-size:clamp(33px,9.8svh,48px)}
+ .hero-badge{font-size:10px;margin-bottom:8px}
+ .hero-desc{width:100%;margin:10px 0;font-size:12px;line-height:1.55}
+ .hero-btns{max-width:365px}.hero-btns a{min-height:40px}
+ .foot{bottom:4px;left:5vw;right:85px}
+ .down{display:none}#scenes{margin-left:auto}
+ .line-float{bottom:9px;width:36px;height:36px}
+}
+@media(max-width:360px){
+ .hero-badge{font-size:10px;letter-spacing:.12em}
+ .hero-desc{font-size:12px}
+ .foot{right:68px}
+ .readout{font-size:10px;gap:4px}
+}
+
+body{overflow-x:clip}
+.hero{isolation:auto;overflow:visible;background:transparent}
+#art{position:fixed;z-index:-2}
+.hero:before{position:fixed}
+.hero-counters,.section,.sites-inner,footer,.cta-section{position:relative}
+.section{background:linear-gradient(90deg,#02050be8,#02050b92);padding-block:68px}
+.sites-section,.cta-section{background:#02050bd9}
+.service-card{background:#060d14ec}
+@media(max-width:760px){.foot{bottom:15px}.hero{padding-bottom:100px}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"RSS7 AI Works","url":"https://rss7.net","description":"AIと最新技術で、あなたのビジネスを変える。大阪発のAI×デジタル総合制作スタジオ。","address":{"@type":"PostalAddress","addressRegion":"大阪府","addressCountry":"JP"},"sameAs":["https://bitframe.rss7.net","https://kiseki.rss7.net"],"serviceType":["ホームページ制作","アプリ開発","AI動画CM制作","AI導入コンサルティング","AI自動化代行","自分史・終活ビデオ","SNS運用代行","AI楽曲制作","LINE公式設定"]}</script>
+
 </head>
-<body>
-<div class="scanline"></div>
-<header><a href="/" class="logo"><div class="logo-mark"><span>R7</span></div>RSS7 <em>AI</em> Works</a><button class="menu-btn" onclick="toggleMenu();this.setAttribute('aria-expanded',document.getElementById('mobileMenu').classList.contains('open')?'true':'false')" aria-label="メニュー" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button></header>
-<nav class="mobile-menu" id="mobileMenu" aria-label="主要ナビゲーション"><a href="index.html" class="sub-link active" aria-current="page">TOP</a><a href="services.html" class="sub-link">SERVICES</a><a href="works.html" class="sub-link">WORKS</a><a href="about.html" class="sub-link">ABOUT</a><a href="#development" class="sub-link">AI DEV</a><a href="blog.html" class="sub-link">BLOG</a><a href="cyber-security.html" class="sub-link">CYBER SECURITY</a><a href="contact.html" class="sub-link">CONTACT</a><a href="https://lin.ee/RjoCIMX" target="_blank" rel="noopener" class="sub-link line-menu-btn">LINEで相談する</a></nav>
-<div class="hero"><div class="hero-bg"></div><div class="hero-grid"></div><div class="hero-visual" aria-hidden="true"><img src="images/showcase/hero-rss7.svg" width="960" height="600" alt="" decoding="async"></div><div class="particles" id="particles"></div><div class="hero-content"><div class="hero-badge">RSS7 AI WORKS — OSAKA, JAPAN</div><h1 class="hero-title"><span class="t1">NEXT GEN</span><span class="t2">DIGITAL</span><span class="t3">STUDIO.</span></h1><p class="hero-desc">Claude・Gemini・OpenAIを案件に応じて使い分け、制作と相互レビューを実施。人が最終判断するAI×デジタル制作スタジオです。</p><div class="hero-btns"><a href="contact.html" class="btn-p">無料相談を始める</a><a href="works.html" class="btn-s">制作実績を見る →</a></div><div class="hero-counters"><div class="counter-item"><span class="c-num">9</span><span class="c-label">SERVICES</span></div><div class="counter-item"><span class="c-num">3</span><span class="c-label">BRANDS</span></div><div class="counter-item"><span class="c-num">AI</span><span class="c-label">POWERED</span></div><div class="counter-item"><span class="c-num">24H</span><span class="c-label">CONTACT</span></div></div></div></div>
+<body id="top">
+
+<header><a href="#top" class="logo"><div class="logo-mark"><span>R7</span></div>RSS7 <em>AI</em> Works</a><nav class="desktop-links" aria-label="主なページ">
+<a href="#services">SERVICES</a>
+<a href="#works">WORKS</a>
+<a href="https://rss7.net/about.html">ABOUT</a>
+<a href="contact.html">CONTACT</a>
+</nav><button class="menu-btn" aria-label="メニュー" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button></header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="主要ナビゲーション"><a href="#top" class="sub-link active" aria-current="page">TOP</a><a href="https://rss7.net/services.html" class="sub-link">SERVICES</a><a href="works.html" class="sub-link">WORKS</a><a href="https://rss7.net/about.html" class="sub-link">ABOUT</a><a href="#development" class="sub-link">AI DEV</a><a href="https://rss7.net/blog.html" class="sub-link">BLOG</a><a href="https://rss7.net/cyber-security.html" class="sub-link">CYBER SECURITY</a><a href="contact.html" class="sub-link">CONTACT</a><a href="https://lin.ee/RjoCIMX" target="_blank" rel="noopener" class="sub-link line-menu-btn">LINEで相談する</a></nav>
+<div class="hero" id="journey">
+  <div id="art" aria-hidden="true"><canvas id="screen"></canvas></div>
+  <div class="hero-content">
+    <div class="hero-badge">RSS7 AI WORKS <span></span> OSAKA, JAPAN</div>
+    <h1 class="hero-title"><span class="t1">NEXT GEN</span><span class="t2">DIGITAL</span><span class="t3">STUDIO.</span></h1><p class="hero-desc">Claude・Gemini・OpenAIを案件に応じて使い分け、制作と相互レビューを実施。人が最終判断するAI×デジタル制作スタジオです。</p><div class="hero-btns"><a href="contact.html" class="btn-p">無料相談を始める</a><a href="works.html" class="btn-s">制作実績を見る →</a></div>
+  </div>
+  <div class="foot">
+    <a class="down" href="#services"><svg viewBox="0 0 24 24"><path d="M12 1v21m-7-7 7 7 7-7"/></svg>SERVICES</a>
+    <div id="scenes" role="group" aria-label="背景アニメーション" hidden>
+      <button id="play" type="button" aria-label="背景を一時停止" title="背景を一時停止"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+      <button id="prev" type="button" aria-label="前のシーン"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span class="readout"><b id="no">01</b><span id="name">GALAXY</span></span>
+      <button id="next" type="button" aria-label="次のシーン"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      <a href="https://oosaka0123-sudo.github.io/rss7-cosmic-preview/within/" title="3D作品を開く" aria-label="3D作品を開く"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a>
+    </div>
+  </div>
+</div>
+<div class="hero-counters"><div class="counter-item"><span class="c-num">9</span><span class="c-label">SERVICES</span></div><div class="counter-item"><span class="c-num">3</span><span class="c-label">BRANDS</span></div><div class="counter-item"><span class="c-num">AI</span><span class="c-label">POWERED</span></div><div class="counter-item"><span class="c-num">24H</span><span class="c-label">CONTACT</span></div></div>
 <div class="section" id="services"><div class="s-label fi">WHAT WE OFFER</div><h2 class="s-title fi">SERVICES</h2><p class="s-desc fi">AIと最新技術を駆使した9つのサービスで、あなたのビジネスをトータルサポートします。</p><div class="service-grid">
 <a href="https://chat.rss7.net/" class="service-card fi" aria-label="チャットホームページを見る"><span class="s-num">01</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="6.5" width="23" height="19" rx="1.5"/><path d="M4.5 11.5h23M9 9h.01M12 9h.01M15 9h.01M9 16h6M9 20h10"/></svg></span><h3>チャットホームページ</h3><p>制作はプロにおまかせ。公開後の変更・更新はチャットで伝えるだけ。管理画面やHTML操作なしで運用できます。</p><div class="s-tags"><span class="s-tag">チャット更新</span><span class="s-tag">プロ制作</span><span class="s-tag">運用サポート</span></div></a>
 <div class="service-card fi"><span class="s-num">02</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3.5" width="14" height="25" rx="2"/><path d="M13 7h6M14.5 24.5h3"/></svg></span><h3>アプリ開発</h3><p>iOS・Android対応のスマホアプリを開発。業務効率化から顧客向けアプリまで幅広く対応。</p><div class="s-tags"><span class="s-tag">iOS</span><span class="s-tag">Android</span><span class="s-tag">PWA</span></div></div>
@@ -93,11 +220,11 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:50px 30p
 <div class="service-card fi"><span class="s-num">05</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="8" width="18" height="16" rx="1.5"/><circle cx="11" cy="14" r="2.5"/><circle cx="18" cy="14" r="2.5"/><path d="M9 21h10M23 13l4-2v10l-4-2"/></svg></span><h3>自分史・終活ビデオ</h3><p>思い出の写真・映像とエピソードをオリジナル楽曲付きの映像作品に。大切な人への贈り物に。</p><div class="s-tags"><span class="s-tag">遺書ビデオ</span><span class="s-tag">記念日</span><span class="s-tag">楽曲制作</span></div></div>
 <div class="service-card fi"><span class="s-num">06</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26h22M8 23v-7h4v7M14 23V10h4v13M20 23V6h4v17"/></svg></span><h3>SNS運用代行</h3><p>Instagram・LINE・TikTokの運用を代行。投稿企画から分析・改善まで一括サポート。</p><div class="s-tags"><span class="s-tag">Instagram</span><span class="s-tag">LINE</span><span class="s-tag">TikTok</span></div></div>
 <div class="service-card fi"><span class="s-num">07</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 22V8l11-2v13M14 11l11-2"/><circle cx="10.5" cy="23" r="3.5"/><circle cx="21.5" cy="20" r="3.5"/></svg></span><h3>AI楽曲制作</h3><p>用途やイメージに合わせたAI楽曲制作を支援。商用利用や配信の条件も確認してご案内します。</p><div class="s-tags"><span class="s-tag">BGM</span><span class="s-tag">オリジナル</span><span class="s-tag">利用条件確認</span></div></div>
-<div class="service-card fi"><span class="s-num">08</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="7.5" width="23" height="17" rx="1.5"/><path d="M5 9l11 8 11-8M5 23l7.5-7M27 23l-7.5-7"/></svg></span><h3>LINE公式・メルマガ</h3><p>LINE公式アカウントの開設・設定から運用まで。メルマガと組み合わせた集客導線を構築。</p><div class="s-tags"><span class="s-tag">LINE公式</span><span class="s-tag">自動返信</span><span class="s-tag">集客</span></div></div><a href="ai-automation.html" class="service-card fi" aria-label="AI自動化代行の詳細を見る"><span class="s-num">09</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 9h8M18 9h8M10 6v6M22 6v6M7 23h18M9 19l4-4 4 3 6-7"/><circle cx="9" cy="23" r="1.5"/><circle cx="23" cy="23" r="1.5"/></svg></span><h3>AI自動化代行</h3><p>定型作業や情報整理、更新・連携などの反復業務を見直し、AIと自動化で実務フローを軽くします。</p><div class="s-tags"><span class="s-tag">業務整理</span><span class="s-tag">自動化</span><span class="s-tag">運用改善</span></div></a></div></div>
+<div class="service-card fi"><span class="s-num">08</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="7.5" width="23" height="17" rx="1.5"/><path d="M5 9l11 8 11-8M5 23l7.5-7M27 23l-7.5-7"/></svg></span><h3>LINE公式・メルマガ</h3><p>LINE公式アカウントの開設・設定から運用まで。メルマガと組み合わせた集客導線を構築。</p><div class="s-tags"><span class="s-tag">LINE公式</span><span class="s-tag">自動返信</span><span class="s-tag">集客</span></div></div><a href="https://rss7.net/ai-automation.html" class="service-card fi" aria-label="AI自動化代行の詳細を見る"><span class="s-num">09</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 9h8M18 9h8M10 6v6M22 6v6M7 23h18M9 19l4-4 4 3 6-7"/><circle cx="9" cy="23" r="1.5"/><circle cx="23" cy="23" r="1.5"/></svg></span><h3>AI自動化代行</h3><p>定型作業や情報整理、更新・連携などの反復業務を見直し、AIと自動化で実務フローを軽くします。</p><div class="s-tags"><span class="s-tag">業務整理</span><span class="s-tag">自動化</span><span class="s-tag">運用改善</span></div></a></div></div>
 <div class="divider"></div>
 <div class="section" id="ai-team"><div class="s-label fi">MULTI-AI WORKFLOW</div><h2 class="s-title fi">AI TEAM</h2><p class="s-desc fi">1つのAIに任せきりにせず、制作担当と確認担当を分け、人が最終責任を持って仕上げます。</p><div class="service-grid"><div class="service-card fi"><span class="s-num">01</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-3 7-7 3 3-7z"/><circle cx="16" cy="16" r="1"/></svg></span><h3>HUMAN DIRECTION</h3><p>目的・条件・優先順位を人が決定。AIが迷わない具体的な制作方針を作ります。</p></div><div class="service-card fi"><span class="s-num">02</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v4M13 4h6M8 11h16v13H8zM4.5 15v5M27.5 15v5"/><circle cx="12" cy="16" r="1"/><circle cx="20" cy="16" r="1"/><path d="M12 21h8"/></svg></span><h3>AI PRODUCTION</h3><p>Claude・Gemini・OpenAIから、課題に適したAIを選んで制作を進めます。</p></div><div class="service-card fi"><span class="s-num">03</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l6 6M10 14h8M14 10v8"/></svg></span><h3>CROSS REVIEW</h3><p>制作したAIとは別のAIが、表示・内容・コード・安全性を相互確認します。</p></div><div class="service-card fi"><span class="s-num">04</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="2"/><path d="M10 16.5l4 4 8-9"/></svg></span><h3>HUMAN APPROVAL</h3><p>検査結果を踏まえて人が最終判断。確認できた成果物だけを納品・公開します。</p></div></div></div>
 <div class="divider"></div>
-<div class="section" id="security"><div class="s-label fi">SECURITY INTELLIGENCE / FEATURE</div><h2 class="s-title fi">CYBER SECURITY</h2><p class="s-desc fi">AI時代のセキュリティ対策を、公式機関の情報に基づいて紹介します。</p><div class="service-grid"><a href="cyber-security.html" class="service-card fi" aria-label="サイバーセキュリティ特設ページを見る"><span class="s-num">SECURITY / SPECIAL</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 8v8c0 7-5 11-11 14C10 27 5 23 5 16V8z"/><path d="m11 16 4 4 7-8"/></svg></span><h3>CYBER SECURITY</h3><p>AI時代のサイバーセキュリティ。フィッシング、パスキー、ランサムウェアなどの脅威と対策を、一次資料をもとに解説。</p><div class="s-tags"><span class="s-tag">セキュリティ対策</span><span class="s-tag">AIリスク</span><span class="s-tag">特設ページ →</span></div></a>
+<div class="section" id="security"><div class="s-label fi">SECURITY INTELLIGENCE / FEATURE</div><h2 class="s-title fi">CYBER SECURITY</h2><p class="s-desc fi">AI時代のセキュリティ対策を、公式機関の情報に基づいて紹介します。</p><div class="service-grid"><a href="https://rss7.net/cyber-security.html" class="service-card fi" aria-label="サイバーセキュリティ特設ページを見る"><span class="s-num">SECURITY / SPECIAL</span><span class="s-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 8v8c0 7-5 11-11 14C10 27 5 23 5 16V8z"/><path d="m11 16 4 4 7-8"/></svg></span><h3>CYBER SECURITY</h3><p>AI時代のサイバーセキュリティ。フィッシング、パスキー、ランサムウェアなどの脅威と対策を、一次資料をもとに解説。</p><div class="s-tags"><span class="s-tag">セキュリティ対策</span><span class="s-tag">AIリスク</span><span class="s-tag">特設ページ →</span></div></a>
 </div></div>
 <div class="divider"></div>
 <div class="section" id="development"><div class="s-label fi">CURRENT AI DEVELOPMENT — 2026.09</div><h2 class="s-title fi">AI DEVELOPMENT</h2><p class="s-desc fi">複数AI・GitHub・MCP・クラウドを組み合わせ、調査・実装・相互レビュー・公開確認までをできるだけ一続きにする開発環境を構築しています。完成扱いにせず、検証済みと検証中を分けて公開します。</p><div class="service-grid">
@@ -109,7 +236,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:50px 30p
 <div class="service-card fi"><span class="s-num">06 / STATUS</span><h3>WHAT IS NEXT</h3><p>次の重点は、Google Media MCPの本番再デプロイ確認、認証付きMCP初期化、画像・動画生成テスト、生成物の公開確認までを完了させることです。</p><div class="s-tags"><span class="s-tag">REDEPLOY</span><span class="s-tag">GENERATE</span><span class="s-tag">PUBLIC CHECK</span></div></div>
 </div><div style="margin-top:28px;padding:18px 20px;border:1px solid var(--border);background:var(--bg2);font-size:.78rem;color:var(--gray);line-height:1.9;" class="fi"><strong style="color:var(--cyan);font-family:'Share Tech Mono',monospace;letter-spacing:.08em;">STATUS POLICY</strong><br>「設定済み」と「本番で一気通貫確認済み」は別扱いです。未検証工程は未検証のまま表示し、成功証拠が揃ったものだけを完了扱いにします。</div></div>
 <div class="divider"></div>
-<div class="sites-section"><div class="sites-inner"><div class="s-label fi">CASE STUDIES / PROJECTS</div><h2 class="s-title fi">WORKS</h2><p class="s-desc fi">運営ブランド、制作サイト、制作デモ、研究開発を種類が分かる形で紹介します。</p><div class="sites-grid">
+<div class="sites-section" id="works"><div class="sites-inner"><div class="s-label fi">CASE STUDIES / PROJECTS</div><h2 class="s-title fi">WORKS</h2><p class="s-desc fi">運営ブランド、制作サイト、制作デモ、研究開発を種類が分かる形で紹介します。</p><div class="sites-grid">
 <a href="https://bitframe.rss7.net" class="site-card fi"><div class="site-visual"><img src="images/showcase/bitframe-video.svg" width="480" height="270" alt="BitFrameのAI動画CM制作を表すイメージイラスト" loading="lazy" decoding="async"></div><div class="site-body"><span class="site-logo">BitFrame</span><span class="site-url">bitframe.rss7.net</span><p>AIを活用したCM動画制作サービス。建設・美容・自動車などの業種向けに、SNS広告用映像や4K出力にも対応。</p></div><span class="site-arrow">↗</span></a>
 <a href="https://kiseki.rss7.net" class="site-card fi"><div class="site-visual"><img src="images/showcase/kiseki-memorial.svg" width="480" height="270" alt="映像工房 軌跡の自分史・記念日映像制作を表すイメージイラスト" loading="lazy" decoding="async"></div><div class="site-body"><span class="site-logo">映像工房 軌跡</span><span class="site-url">kiseki.rss7.net</span><p>思い出の写真・映像とエピソードをオリジナル楽曲付きの映像作品に。自分史・終活ビデオ・記念日の贈り物に。</p></div><span class="site-arrow">↗</span></a>
 <a href="https://kansai.rss7.net" class="site-card fi"><div class="site-visual"><img src="images/showcase/kansai-surf.svg" width="480" height="270" alt="関西サーファーKSの波情報サービスを表すイメージイラスト" loading="lazy" decoding="async"></div><div class="site-body"><span class="site-logo">関西サーファーKS</span><span class="site-url">kansai.rss7.net</span><p>9つのサーフポイントを対象に、波情報、ランキング、ポイントガイドを届けるWebサービス。</p></div><span class="site-arrow">↗</span></a>
@@ -119,8 +246,764 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:50px 30p
 </div></div></div><div style="text-align:center;margin-top:34px;" class="fi"><a href="works.html" class="btn-s">制作実績・プロジェクトを詳しく見る →</a></div>
 <div class="section"><div class="s-label fi">HOW IT WORKS</div><h2 class="s-title fi">PROCESS</h2><p class="s-desc fi">シンプルな4ステップで、プロジェクトをスタートできます。</p><div class="process-list"><div class="process-item fi"><div class="p-num">01</div><div class="p-body"><h3>FREE CONSULTATION</h3><p>まずは無料相談から。お悩みやご要望をお聞かせください。最適なサービスとプランをご提案します。</p></div></div><div class="process-item fi"><div class="p-num">02</div><div class="p-body"><h3>PLANNING</h3><p>ヒアリング内容をもとに、具体的な制作プランと見積もりをご提示。ご納得いただいてからスタートします。</p></div></div><div class="process-item fi"><div class="p-num">03</div><div class="p-body"><h3>PRODUCTION</h3><p>AIと最新技術を活用して制作を進めます。進捗は随時共有し、修正にも柔軟に対応します。</p></div></div><div class="process-item fi"><div class="p-num">04</div><div class="p-body"><h3>DELIVERY & SUPPORT</h3><p>納品後も継続サポート。運用・更新・改善まで長期的にお付き合いします。</p></div></div></div></div>
 <div class="cta-section" id="contact"><h2 class="cta-title fi">LET'S BUILD<br><span class="hl">SOMETHING</span><br>GREAT.</h2><p class="cta-sub fi">まずは無料相談から。あなたのビジネスに最適なソリューションをご提案します。</p><div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;" class="fi"><a href="contact.html" class="btn-p">無料相談を申し込む</a></div></div>
-<footer><div class="footer-inner"><div class="footer-top"><div><a href="/" class="logo" style="margin-bottom:15px;display:inline-flex;"><div class="logo-mark"><span>R7</span></div>RSS7 <em style="color:var(--blue);font-style:normal;">AI</em> Works</a><p style="font-size:0.78rem;color:var(--gray);margin-top:12px;font-weight:300;line-height:1.8;">AIと最新技術で、<br>あなたのビジネスを変える。</p></div><div style="display:flex;gap:50px;flex-wrap:wrap;"><div><p style="font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:0.2em;color:var(--blue);margin-bottom:15px;">SERVICES</p><div style="display:flex;flex-direction:column;gap:8px;"><a href="services.html#web-development" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">WEB制作</a><a href="services.html#app-development" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">アプリ開発</a><a href="services.html#ai-video" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">AI動画CM制作</a><a href="services.html#ai-consulting" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">AI導入コンサル</a></div></div><div><p style="font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:0.2em;color:var(--blue);margin-bottom:15px;">BRANDS</p><div style="display:flex;flex-direction:column;gap:8px;"><a href="https://bitframe.rss7.net" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">BitFrame</a><a href="https://kiseki.rss7.net" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">映像工房 軌跡</a><a href="https://kansai.rss7.net" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">関西サーファーKS</a></div></div></div></div><div class="footer-copy"><p><a href="privacy.html">プライバシーポリシー</a><br>© 2026 RSS7 AI Works All Rights Reserved.</p><p>rss7.net</p></div></div></footer>
-<script>const pc=document.getElementById('particles');for(let i=0;i<25;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDuration=(8+Math.random()*12)+'s';p.style.animationDelay=(Math.random()*10)+'s';p.style.width=p.style.height=(1+Math.random()*2)+'px';pc.appendChild(p);}const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('v'),i*60);}});},{threshold:0.1});document.querySelectorAll('.fi').forEach(el=>obs.observe(el));function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});</script>
+<footer><div class="footer-inner"><div class="footer-top"><div><a href="#top" class="logo" style="margin-bottom:15px;display:inline-flex;"><div class="logo-mark"><span>R7</span></div>RSS7 <em style="color:var(--blue);font-style:normal;">AI</em> Works</a><p style="font-size:0.78rem;color:var(--gray);margin-top:12px;font-weight:300;line-height:1.8;">AIと最新技術で、<br>あなたのビジネスを変える。</p></div><div style="display:flex;gap:50px;flex-wrap:wrap;"><div><p style="font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:0.2em;color:var(--blue);margin-bottom:15px;">SERVICES</p><div style="display:flex;flex-direction:column;gap:8px;"><a href="https://rss7.net/services.html#web-development" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">WEB制作</a><a href="https://rss7.net/services.html#app-development" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">アプリ開発</a><a href="https://rss7.net/services.html#ai-video" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">AI動画CM制作</a><a href="https://rss7.net/services.html#ai-consulting" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">AI導入コンサル</a></div></div><div><p style="font-family:'Share Tech Mono',monospace;font-size:0.62rem;letter-spacing:0.2em;color:var(--blue);margin-bottom:15px;">BRANDS</p><div style="display:flex;flex-direction:column;gap:8px;"><a href="https://bitframe.rss7.net" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">BitFrame</a><a href="https://kiseki.rss7.net" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">映像工房 軌跡</a><a href="https://kansai.rss7.net" style="font-size:0.75rem;color:var(--gray);text-decoration:none;">関西サーファーKS</a></div></div></div></div><div class="footer-copy"><p><a href="https://rss7.net/privacy.html">プライバシーポリシー</a><br>© 2026 RSS7 AI Works All Rights Reserved.</p><p>rss7.net</p></div></div></footer>
+<script>
+const menu=document.getElementById('mobileMenu'),button=document.querySelector('.menu-btn');
+function setMenu(open){
+ menu.classList.toggle('open',open);
+ button.setAttribute('aria-expanded',String(open));
+}
+button.onclick=()=>setMenu(!menu.classList.contains('open'));
+document.addEventListener('click',e=>{if(!button.contains(e.target))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);button.focus()}});
+const header=document.querySelector('header');
+function scrollState(){header.classList.toggle('solid',window.scrollY>30)}
+addEventListener('scroll',scrollState,{passive:true});scrollState();
+if('IntersectionObserver' in window){
+ const obs=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target)}});
+ document.querySelectorAll('.fi').forEach(e=>obs.observe(e));
+}else document.querySelectorAll('.fi').forEach(e=>e.classList.add('v'));
+</script>
+<script>
+// Camera coordinates use one viewport height as the unit. +Z points into the frame.
+const common=`#version 300 es
+precision highp float;
+precision highp sampler3D;
+uniform vec2 res,look;
+uniform float t,p,speed,level;
+uniform sampler3D field;
+uniform sampler2D land;
+#define S smoothstep
+#define PI 3.14159265
+#define ar (res.x/res.y)
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+float sat(float x){return clamp(x,0.,1.);}
+float sq(float x){return x*x;}
+float rnd(vec2 v){
+ vec3 h=fract(v.xyx*vec3(.1031,.1030,.0973));
+ h+=dot(h,h.yzx+33.33);return fract((h.x+h.y)*h.z);
+}
+float n(vec3 v){return texture(field,v/64.).r;}
+float fb(vec3 v){
+ float a=.54*n(v);v=v.yzx*2.07+13.;
+ a+=.26*n(v);v=v.zxy*2.13+24.;
+ return a+.13*n(v)+.07*n(v*2.05);
+}
+float aspectScale(){return clamp(ar*.79+.46,.78,1.65);}
+float opening(){return p<4.?p:p-8.;}
+float dive(){return S(.04,1.35,opening());}
+float angle(){return .34+.18*(1.-S(.5,1.15,ar))+.16*dive()+look.x*.055;}
+float tilt(){return 1.085-.43*dive()+look.y*.095;}
+float spin(){return .019*t+.52*dive();}
+vec2 focus(){return (vec2(min(.094*ar,.16),.083)+look*.025)*(1.-S(.0,.78,opening()));}
+float dist(){return mix(2.04,.115,dive());}
+float phase(float r){return 4.65*log(.14+r);}
+`;
+const vertex=`#version 300 es
+void main(){gl_Position=vec4(vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.,0,1);}`;
+const frag=common+`
+out vec4 outColor;
+vec2 pixel(){return (gl_FragCoord.xy-.5*res)/res.y;}
+vec3 film(vec3 x){
+ x=max(x,vec3(.0));
+ return 1.-exp(-x);
+}
+void finish(vec3 c,vec2 q){
+ float vignette=1.-.34*smoothstep(.25,.79,length(q/vec2(ar,1.)));
+ outColor=vec4(film(c)*vignette+(rnd(gl_FragCoord.xy)-.5)*.008,1.);
+}
+`;
+const galaxy=frag+`
+// Integrate luminous gas and foreground extinction along the tilted disc normal.
+vec3 disc(vec2 q){
+ vec2 uv=rot(-angle())*(q-focus())/aspectScale();
+ float c=cos(tilt()),s=sin(tilt());
+ vec3 ray=vec3(uv,1.);
+ ray.yz=rot(-tilt())*ray.yz;
+ vec3 eye=vec3(0.,-s,-c)*dist();
+ float den=max(ray.z,.055);
+ vec3 mid=eye-ray*eye.z/den;
+ float r0=length(mid.xy);
+ vec3 sum=vec3(0.);
+ if(r0<1.95){
+  int count=level<.75?6:level<1.3?10:16;
+  float hz=.065+.055*exp(-r0*8.);
+  float seed=.24+.52*rnd(floor(gl_FragCoord.xy));
+  for(int i=0;i<16;i++){
+   if(i>=count)break;
+   float h=(1.-2.*(float(i)+seed)/float(count))*hz;
+   vec3 a=mid+ray*(h/den);
+   a.xy=rot(-spin())*a.xy;
+   float r=length(a.xy);
+   vec3 v=a*vec3(10.,10.,27.);
+   float lump=fb(v);
+   float w=atan(a.y,a.x)-phase(r)+.95*(lump-.5);
+   float arms=pow(.5+.5*cos(3.*w+.7*sin(2.*w+r*9.)),3.);
+   arms+=.38*pow(.5+.5*cos(6.*w-.7),6.);
+   vec3 knotPos=v*4.6+vec3(lump*2.4,1.,.0);
+   float cloud=level<.75?.68*n(knotPos)+.32*n(knotPos.yzx*2.07+13.):fb(knotPos);
+   float knot=sat((cloud*.65+lump*.35-.25)*2.2);
+   float vol=exp(-abs(h)*47.-r*2.7)*(1.-S(.85,1.65,r))*15./float(count);
+   float dust=(.05+1.5*arms)*pow(sat(1.35-1.65*cloud+.3*lump),3.)*vol;
+   vec3 ice=mix(vec3(.105,.27,.65),vec3(.57,.74,1.),knot);
+   vec3 hue=mix(vec3(1.,.65,.36),ice,S(.065,.38,r+.13*(lump-.5)));
+   sum*=exp(-dust*vec3(1.2,1.4,1.8));
+   sum+=hue*(.10+arms*2.35)*vol*(.16+2.4*knot*knot);
+   sum+=vec3(.6,.15,.21)*pow(knot,6.)*arms*vol;
+  }
+ }
+ float core=length(uv*vec2(1.,1.47))*dist();
+ sum+=vec3(1.0,.70,.40)*(.58*exp(-10.*core)+1.35*exp(-57.*core));
+ return sum;
+}
+vec3 cloudSpace(vec2 q,float d){
+ vec3 v=vec3(q*2.1+look*.12,d*3.5+t*.008);
+ float j=fb(v);
+ float k=fb(v*2.95+j*2.);
+ float l=fb(v*11.+k);
+ float gas=pow(sat(j*.9+k*.88+l*.36-.56),3.);
+ return (.12+1.45*S(.26,.97,d)*(1.-S(1.13,1.98,d)))*gas*
+ mix(vec3(.085,.32,.86),vec3(.9,.49,.24),S(.45,.8,k+.15*q.x));
+}
+void main(){
+ vec2 q=pixel();
+ vec3 c=vec3(.009,.019,.049)+cloudSpace(q,opening());
+ if(opening()<1.12)c+=disc(q)*(1.-S(.35,1.12,opening()));
+ finish(c,q);
+}`;
+const starVertex=common+`
+layout(location=0)in vec4 star;
+layout(location=1)in vec2 prop;
+out vec3 hue;
+out float trail;
+out vec2 axis;
+void main(){
+ float lum=prop.x,u=prop.y;
+ float d=opening(),travel=S(.24,1.86,d);
+ vec2 q;float power,size;
+ if(star.w<.5){
+  vec3 a=star.xyz;
+  a.xy=rot(spin())*a.xy;
+  a.yz=rot(tilt())*a.yz;
+  float z=dist()+a.z;
+  q=focus()+rot(angle())*a.xy*aspectScale()/max(.02,z);
+  power=S(.08,.32,z)*(1.-S(.45,1.04,d))*(.11+.85*lum)*(.55+.45*S(.0,.16,length(star.xy)));
+  size=(.54+lum*1.8)*sqrt(1.66/max(.14,z));
+  hue=mix(vec3(1.,.76,.45),vec3(.53,.76,1.),S(.09,.36,length(star.xy)+.22*(u-.5)));
+ }else{
+  float z=fract(star.z-travel*1.73)*4.+.045;
+  q=(star.xy*2.6+look*.09+vec2(.09*sin(travel*6.),.018*cos(t*.083)))/z;
+  power=S(.08,.53,z)*(1.-S(3.6,4.,z))*(.42+1.45*lum);
+  size=(.82+lum*3.6)*sqrt(1.7/z);
+  hue=mix(vec3(.45,.64,1.),vec3(1.,.79,.56),u);
+ }
+ hue*=power*(.92+.08*sin(2.*t+star.z*900.));
+ axis=normalize(q+vec2(.0001));
+ trail=1.+min(4.,speed*length(q)*8.*S(.27,.81,d)*(1.-S(1.48,1.88,d)));
+ gl_Position=vec4(2.*q/vec2(ar,1.),0,1);
+ gl_PointSize=clamp(size*res.y/670.,1.,13.)*trail;
+}`;
+const starFrag=`#version 300 es
+precision highp float;
+in vec3 hue;in float trail;in vec2 axis;out vec4 color;
+void main(){
+ vec2 v=(gl_PointCoord-.5)*vec2(2.,-2.);
+ float a=dot(v,axis),b=dot(v,vec2(-axis.y,axis.x))*trail;
+ float r=a*a+b*b;
+ color=vec4(hue*(exp(-5.*r)+.15*exp(-1.8*r))/sqrt(trail),0.);
+}`;
+
+const upscale=frag+`
+uniform sampler2D gas;
+void main(){outColor=texture(gas,gl_FragCoord.xy/res);}
+`;
+
+// Rasterized from Natural Earth 1:110m land, public domain.
+const coast="data:image/png;base64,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";
+
+// Analytic ray intersections allow very large changes of camera scale without z-fighting.
+const spaceWorld=frag+`
+uniform sampler2D base;
+vec3 sun;
+float depth=1.e5;
+vec3 result;
+vec3 material(int id,vec3 m,vec3 light,vec3 eye){
+ float l=dot(m,light);
+ float day=S(-.13,.1,l);
+ float rim=1.-max(0.,dot(m,eye));
+ float diff=.092+.94*pow(max(.0,l),.64);
+ vec3 a=m;a.xz=rot(.055*t+float(id))*a.xz;
+ float band=fb(a*vec3(5.,21.,5.)+t*.012);
+ if(id==3){
+  a=m;a.xz=rot(-1.68+t*.015+.23*(p-3.))*m.xz;
+  vec2 uv=vec2(.5+atan(a.x,-a.z)/(2.*PI),.5-asin(a.y)/PI);
+  float g=fb(a*13.);
+  float solid=S(.13,.8,texture(land,uv+(g-.5)*.004).r);
+  vec3 rock=mix(vec3(.065,.185,.137),vec3(.64,.48,.28),S(.36,.83,g+.24*cos(12.*a.y)));
+  vec3 ocean=mix(vec3(.008,.051,.17),vec3(.02,.27,.48),g*g);
+  vec3 albedo=mix(ocean,rock,solid);
+  albedo=mix(albedo,vec3(.86,.93,1.),S(.80,.98,abs(a.y)+(g-.5)*.24));
+  vec3 w=a;w.xz=rot(.024*t+.108*sin(a.y*9.))*w.xz;
+  float cl=fb(w*vec3(7.,13.,7.)+fb(w*5.+t*.017)*2.);
+  float clouds=S(.47,.72,cl+.16*(fb(w*64.)-.4));
+  float sparkle=pow(max(.0,dot(reflect(-light,m),eye)),48.);
+  float city=pow(rnd(floor(uv*vec2(1350.,675.))),14.)*S(.48,.73,g+.18*band);
+  vec3 night=vec3(1.,.55,.19)*city*(1.-day)*solid*3.*(1.-clouds);
+  vec3 color=mix(albedo+vec3(1.2,1.,.74)*(1.-solid)*sparkle,vec3(1.23,1.31,1.5),clouds)*diff;
+  color+=vec3(.05,.37,1.)*(pow(rim,3.)*1.32+.15)*(.21+.79*day);
+  return color+night;
+ }
+ if(id==0){
+  float plasma=fb(a*9.+t*.12+3.*band)+.24*fb(a*65.-t*.1);
+  return mix(vec3(1.5,.24,.032),vec3(4.,2.05,.8),S(.29,.89,plasma))*(1.-.36*rim);
+ }
+ vec3 rock=vec3(.65,.67,.72)*(.23+fb(a*8.)+.35*fb(a*63.));
+ if(id==1||id==2){
+  float stripe=a.y+.014*sin(12.*a.x+4.*band+t*.25)+.012*band;
+  float belts=sin(stripe*29.+band*2.)+.33*sin(stripe*109.)+.22*sin(stripe*228.+band);
+  rock=mix(vec3(.42,.235,.12),vec3(1.21,1.07,.85),S(-1.3,1.,belts))*(.58+.68*band);
+  if(id==2)rock=mix(rock,vec3(1.1,.93,.67),.63);
+  else rock=mix(rock,vec3(1.,.35,.18),S(.0,.06,-a.z)*(1.-S(.06,.12,length((a.xy-vec2(.25,-.27))*vec2(.52,1.))+band*.04)));
+ }
+ if(id==5)rock*=vec3(1.5,.51,.23);
+ if(id==6)rock*=vec3(.34,.97,1.43);
+ return rock*diff+vec3(.014,.028,.063)*rim;
+}
+void body(vec3 ray,vec3 pos,float radius,int id,float lean){
+ if(radius<.0001)return;
+ vec3 dir=normalize(pos);
+ float proj=dot(pos,ray);
+ vec3 offset=ray*proj-pos;
+ float d=length(offset)/radius;
+ if(id==0){
+  if(d<5.){
+   float h=fb(normalize(offset)*5.+vec3(0,t*.1,d*3.));
+   float hot=exp(-max(0.,d-1.)*(9.-h*8.));
+   float flame=pow(sat(1.-abs(d-1.-h*.22)*12.),2.)*h;
+   result+=vec3(1.,.44,.1)*(hot*(.6+h)+.23*exp(-d*.75)+flame);
+  }
+ }else if(id==3){
+  result+=vec3(.041,.31,1.)*exp(-abs(d-1.)*56.)*sat(.38+dot(normalize(offset),normalize(sun-pos)));
+ }
+ vec3 axis=normalize(vec3(-sin(lean),cos(lean),.29));
+ vec3 light=normalize(vec3((sun-pos).xy,-length((sun-pos).xy)*.48));
+ if(d<1.){
+  float hit=proj-radius*sqrt(max(.0,1.-d*d));
+  if(hit<depth){
+   vec3 m=normalize(ray*hit-pos);
+   vec3 e=-ray;
+   float shade=1.;
+   if(id==2){
+    float k=-dot(m,axis)/dot(light,axis);
+    float ring=length(m+light*k);
+    if(k>0.&&ring>1.24&&ring<2.24)shade=.39;
+   }
+   m.xy=rot(-lean)*m.xy;e.xy=rot(-lean)*e.xy;light.xy=rot(-lean)*light.xy;
+   result=shade*material(id,m,light,e);depth=hit;
+  }
+ }
+ if(id==2&&d<2.6){
+  float hit=dot(pos,axis)/dot(ray,axis);
+  vec3 loc=(ray*hit-pos)/radius;
+  float r=length(loc);
+  if(hit>0.&&hit<depth&&r>1.24&&r<2.24){
+   vec3 l=normalize(vec3((sun-pos).xy,-length((sun-pos).xy)*.48));
+   float shadow=dot(loc,l)<.0?S(.94,1.05,length(cross(loc,l))):1.;
+   float bands=.62+.13*sin(90.*r)+.12*sin(277.*r)+.15*cos(27.*r);
+   float opacity=(1.-S(2.1,2.24,r))*S(1.24,1.4,r)*S(.015,.036,abs(r-1.87));
+   result=mix(result,vec3(1.22,1.02,.76)*bands*(.06+shadow),opacity);if(opacity>.2)depth=hit; 
+  }
+ }
+}
+vec3 orbit(vec2 coord,float z,float rate){
+ float a=t*rate;
+ vec2 xy=coord+vec2(.039*min(1.,ar)*cos(a),.026*sin(a));
+ return vec3(xy*z,z+.21*sin(a));
+}
+void main(){
+ vec2 q=pixel();
+ float k=min(1.,ar*.88),approach=S(1.21,1.98,p),fly=S(2.04,2.96,p);
+ float zoom=.035+.965*approach+9.8*fly*fly;
+ float slim=1.-S(.49,1.14,ar);
+ vec3 ray=normalize(vec3(q-look*.03,1.));
+ vec3 bg=texture(base,gl_FragCoord.xy/res).rgb;
+ result=vec3(.0);
+ sun=vec3(vec2(-.27*k,.115)*zoom,1.)*8.;
+ body(ray,sun,.83*k*zoom,0,0.);
+ body(ray,orbit(vec2((-.49+.20*slim)*k,-.133-.035*slim)*zoom,3.6,.14),.48*zoom*k,1,-.135);
+ body(ray,orbit(vec2((.355-.096*slim)*k,.143)*zoom,4.3,.1),.421*zoom*k,2,.34);
+ body(ray,orbit(vec2(-.064*k,.20)*zoom,6.,.24),.16*zoom*k,5,0.);
+ body(ray,orbit(vec2((.57-.24*slim)*k,-.24)*zoom,6.,.19),.25*zoom*k,6,0.);
+ // Belt of irregular debris in perspective.
+ vec2 belt=rot(.19)*q/vec2(zoom,.32*zoom);
+ if(abs(length(belt)-.61)<.12){
+  vec2 grid=vec2(atan(belt.y,belt.x)+t*.018,length(belt))*vec2(120.,90.);
+  float b=rnd(floor(grid));
+  float stone=length(fract(grid)-.5);
+  if(b>.77&&stone<.25*b&&depth>4.)result=vec3(.49,.39,.31)*(b-stone*2.);
+ }
+ float fall=S(3.0,3.91,p);
+ float r=k*.05*approach+(.348*min(1.,ar*1.1)-.05*k)*fly+.51*fall;
+ vec2 center=mix(vec2(.07*k,-.085)*(.035+.965*approach),vec2(.052*k,-.046),fly)+vec2(-.15,-.46)*fall;
+ body(ray,vec3((center+vec2((-.52+.15*slim)*k,.235+.048*slim))*3.,3.),.125*k*fly,4,0.);
+ body(ray,vec3(center*2.,2.),r*2.,3,-.22);
+ float fade=S(1.24,1.72,p);
+ vec3 c=film(result);
+ vec3 col=depth<1.e5?c:1.-(1.-bg)*(1.-c);
+ outColor=vec4(mix(bg,col,fade),1.);
+}`;
+const ocean=frag+`
+uniform sampler2D base,earth;
+#define sunDir normalize(vec3(.233*min(ar*1.23,1.),.18,.955))
+float climb,run,dip,clockSea;
+vec3 skyColor(vec3 r){
+ float y=max(.0,r.y);
+ float light=sat(dot(r,sunDir));
+ vec3 sky=mix(vec3(1.28,1.64,1.95),vec3(.035,.36,.90),1.-exp(-y*6.));
+ sky+=vec3(1.5,1.,.42)*pow(light,19.)+.68*vec3(1.,.72,.39)*pow(light,320.);
+ sky+=vec3(4.,3.7,2.8)*S(.99943,.99968,light);
+ return sky;
+}
+vec3 air(vec3 r){
+ vec3 sky=skyColor(r);
+ vec3 a=r*(2.3/max(.035,r.y+.018));
+ float cloud=fb(a*vec3(.44,.8,1.25)+vec3(t*.023,0,0));
+ sky=mix(sky,vec3(1.84,1.94,2.27),S(.49,.74,cloud)*S(.0,.1,r.y)*.69);
+ return sky;
+}
+// Trochoidal surface. Evaluate horizontal displacement backwards before finding the crest.
+vec3 swell(vec2 v,float k,vec2 dir,float steep){
+ float a=k*dot(dir,v)-sqrt(9.81*k)*clockSea;
+ return vec3(dir*cos(a),sin(a))*steep/k;
+}
+float waves(vec2 x){
+ vec3 a=swell(x,1.15,vec2(.8,.6),.19)+swell(x,1.9,vec2(-.6,.8),.13);
+ vec2 y=x-a.xy;
+ float h=swell(y,1.15,vec2(.8,.6),.19).z+swell(y,1.9,vec2(-.6,.8),.13).z;
+ h+=swell(y,4.7,vec2(.28,.96),.12).z+swell(y,9.8,vec2(-.97,.24),.083).z;
+ return h;
+}
+float fine(vec2 x){
+ vec3 z=vec3(x*vec2(5.3,12.),clockSea);
+ return waves(x)+.026*n(z)+.009*n(z.yxz*2.8)+.004*n(z*6.);
+}
+vec3 sea(vec3 eye,vec3 r){
+ float len=-eye.y/min(-.001,r.y);
+ for(int i=0;i<5;i++){
+  vec2 u=eye.xz+r.xz*len;
+  len=mix(len,(waves(u)-eye.y)/r.y,.61);
+ }
+ vec2 x=eye.xz+r.xz*len;
+ float e=.011+.004*len;
+ float h=fine(x);
+ vec3 normal=normalize(vec3(h-fine(x+vec2(e,0)),e,h-fine(x+vec2(0,e))));
+ vec3 refl=reflect(r,normal);
+ float f=.035+.72*pow(1.-sat(dot(normal,-r)),4.5);
+ vec3 refr=refract(r,normal,.751);
+ float through=fb(vec3(x+refr.xz*2.,clockSea*.17)*.73);
+ vec3 c=mix(vec3(.004,.093,.167),vec3(.014,.78,.71),sat(.37+h*1.6+.96*(through-.45)));
+ c*=.66+.37*normal.y;
+ c=mix(c,skyColor(refl),f*.56);
+ float spec=sat(dot(refl,sunDir));
+ c+=vec3(4.,3.41,2.1)*(pow(spec,640.)+.19*pow(spec,60.));
+ c+=S(.205,.29,h)*S(.4,.62,fb(vec3(x*8.,clockSea)))*vec3(.64,1.,1.12);
+ return mix(c,vec3(.7,1.05,1.22),1.-exp(-len*.011));
+}
+// Intersect a curling sheet in cross section. Radius, opening and lip vary down the wave.
+vec3 barrel(vec3 c,vec3 r,vec3 eye){
+ float reach=S(4.57,5.035,p)*(1.-S(5.34,5.67,p));
+ if(reach<=0.)return c;
+ vec2 ctr=vec2(mix(-3.6,.19,reach),1.22+.08*sin(t));
+ vec2 o=eye.xy-ctr;
+ vec2 rd=r.xy;
+ float b=dot(o,rd),a=dot(rd,rd);
+ float delta=b*b-a*(dot(o,o)-1.39);
+ if(delta<=0.||a<.0001)return c;
+ float z=(-b+sqrt(delta))/a;
+ if(z<=0.||z>15.||eye.y+z*r.y<.015)return c;
+ vec3 hit=eye+r*z;
+ // Re-intersect the undulating face rather than shading a perfectly circular wall.
+ float change=.088*sin(hit.z*1.77-clockSea*1.3)+.09*(n(hit*3.2)-.5);
+ z+=change/max(.35,sqrt(delta));
+ hit=eye+r*z;
+ vec2 radial=normalize(hit.xy-ctr);
+ float theta=atan(radial.y,-radial.x);
+ float rip=fb(vec3(hit*vec3(2.,4.,2.4)+vec3(.0,-clockSea,0.)));
+ float edge=.94+1.72*reach-.25*(1.-S(.45,.98,ar))+.53*S(5.085,5.34,p)+.18*sin(hit.z*1.8-t)+.31*(rip-.5);
+ float cut=edge-theta;
+ // As the lip pitches out, the near side falls in a ragged curtain.
+ float breaking=S(5.08,5.36,p)*(1.-S(5.4,5.61,p));
+ if(breaking>0.&&r.x>.0){
+  vec3 line=eye+r*(1.13/max(.11,r.x));
+  float shreds=fb(line*vec3(.7,1.2,5.)+vec3(t,t*2.,0.));
+  float lipY=1.52-1.66*breaking+.65*(shreds-.5);
+  float drop=S(lipY-.25,lipY+.28,line.y)*(1.-S(1.14,1.72,line.y));
+  float curtain=drop*S(.0,.42,breaking)*(1.-S(3.,11.,line.z-eye.z));
+  c=mix(c,mix(vec3(.008,.38,.39),vec3(1.32,1.91,2.),S(.31,.68,shreds)),curtain);
+ }
+ if(theta< -1.57||theta>edge+.18||radial.x>.0&&radial.y<.0)return c;
+ vec3 st=vec3(theta*3.8-clockSea*1.8,hit.z*3.3,clockSea*.38);
+ float streak=fb(st*vec3(.58,3.8,1.)+rip*.88);
+ float small=n(st*vec3(4.,22.,1.)+rip*3.);
+ float thin=sat((radial.y+.48)*.7+.46*(rip-.5));
+ vec3 wall=mix(vec3(.001,.048,.12),vec3(.035,1.32,1.07),thin*thin);
+ wall*=.52+.86*streak+.27*(small-.5);
+ vec3 norm=normalize(vec3(-radial+vec2(-radial.y,radial.x)*(streak-.5)*.64,.48*(small-.5)));
+ float f=pow(1.-sat(dot(-r,norm)),3.);
+ wall+=f*vec3(.31,.72,.82)+.6*pow(sat(dot(reflect(r,norm),sunDir)),32.);
+ float froth=S(.28,.72,streak+.28*small-.12)*((1.-S(.0,.36,cut))+S(.44,1.,-radial.y));
+ wall=mix(wall,vec3(1.67,2.31,2.51),sat(froth+.21*S(.69,.84,streak)));
+ float spray=fb(hit*vec3(12.,18.,14.)+vec3(t,-t*2.6,t*.6));
+ wall+=vec3(.58,.76,.8)*S(.39,.67,spray)*(1.-S(.0,.44,cut))*.86;
+ wall+=vec3(.09,.24,.27)*pow(streak,2.);
+ float cover=S(-1.57,-.68,theta+.13*(rip-.5))*S(-.14,.08,cut+.18*(small-.5))*S(.0,.32,hit.y)*(1.-S(6.,15.,z));
+ return mix(c,wall,cover*S(.0,.18,reach));
+}
+vec3 weather(vec3 r,vec3 eye,vec3 c){
+ float amount=1.-S(4.1,4.62,p);
+ if(amount<=.0)return c;
+ float rayLight=pow(sat(dot(r,sunDir)),12.);
+ float layer=(4.18-p)*6.;
+ float jitter=.4+.14*rnd(gl_FragCoord.xy);
+ int total=level<.75?6:11;
+ for(int i=0;i<11;i++){
+  if(i>=total)break;
+  float z=(float(total-i)+jitter)*10./float(total);
+  vec3 v=vec3(eye.x*.3,layer,clockSea*.12+p*6.)+r*z;
+  float g=fb(v*vec3(.59,1.24,.64)+.28*fb(v*1.5));
+  float k=S(.47,.75,g-.105*abs(v.y))*.69*amount;
+  vec3 color=mix(vec3(.22,.43,.69),vec3(1.58,1.81,2.05),sat(.54+v.y*.26+.26*n(v*3.)));
+  c=mix(c,color+rayLight*vec3(1.1,.69,.25),k);
+ }
+ return c;
+}
+float caustic(vec2 x){
+ vec3 v=vec3(x,t*.34);
+ float a=n(v*1.76)+.36*n(v*3.);
+ return pow(sat(1.-abs(a-.68)*5.),3.);
+}
+vec3 underwater(vec3 r,vec3 eye){
+ float down=S(5.5,6.61,p);
+ float light=exp(-2.6*down);
+ vec3 c=mix(vec3(.007,.13,.21),vec3(.025,.94,1.14),sat(.48+r.y+light*.18));
+ vec2 origin=vec2(.19*min(1.,ar),.74);
+ vec2 xy=r.xy/max(.1,r.z);
+ float beam=(xy.x-origin.x)/max(.12,origin.y-xy.y);
+ float rays=fb(vec3(beam*8.+.55*n(r*4.+t*.18),t*.15,xy.y*.63));
+ float sunbeam=pow(sat(dot(r,normalize(vec3(origin,1.)))),32.);
+ c+=vec3(.48,1.,.98)*(pow(rays,3.)*1.93+sunbeam*1.7);
+ if(r.y>.015){
+  vec2 u=eye.xz+r.xz*(1.+down*3.)/r.y;
+  float h=fine(u);
+  float f=abs(fine(u+vec2(.05,0))-h)*31.;
+  c+=vec3(.45,1.15,1.05)*S(.01,.31,r.y)*(f+.4*h+sunbeam)*(1.-down*.65);
+ }
+ if(r.y<-.035){
+  vec2 floorPos=eye.xz-r.xz*(2.8-down)/r.y;
+  float l=caustic(floorPos)+.48*caustic(floorPos*1.3);
+  vec3 rock=vec3(.025,.38,.43)*(.54+fb(vec3(floorPos,.4))+1.75*l);
+  c=mix(c,rock,S(.035,.55,-r.y));
+ }
+ // Bubbles rise at different rates and bend the light at their edge.
+ for(int i=0;i<4;i++){
+  float fi=float(i);
+  vec2 u=xy*(6.+fi*10.)+vec2(.14*sin(t+xy.y*4.),-t*(.39+fi*.17)+p*2.);
+  vec2 id=floor(u);
+  float h=rnd(id+fi);
+  vec2 off=fract(u)-.24-.52*vec2(h,rnd(id+42.));
+  float radius=.016+.117*pow(h,8.);
+  float b=length(off)/radius;
+  if(b<1.&&h>.46)c+=vec3(.55,.88,1.)*(.53*pow(b,6.)+.94*exp(-12.*length(off/radius-vec2(-.3,.53))));
+ }
+ return c*(.18+.9*light)*(1.-.8*S(6.2,7.,p));
+}
+void main(){
+ vec2 q=pixel();
+ float pitch=.37*(1.-S(3.55,3.98,p))+mix(.195,.018,S(4.,4.79,p))-.098*S(5.68,6.17,p);
+ vec3 r=normalize(vec3(q-look*.075-vec2(.0,pitch),1.));
+ r.xy=rot(-.052*sin(p*4.)-.025*look.x)*r.xy;
+ dip=S(5.48,5.69,p);
+ clockSea=t*.74+p*2.;
+ vec3 eye=vec3(.08*sin(t*.43)+look.x*.15,.49+24.*(1.-S(3.68,4.73,p))+.034*cos(t),t*1.36+p*17.);
+ vec3 c=vec3(0.);
+ if(dip<1.){
+  c=r.y<-.0001?sea(eye,r):air(r);
+  c=barrel(c,r,eye);
+  c=weather(r,eye,c);
+ }
+ if(dip>.0){
+  vec3 deep=underwater(r,eye);
+  float line=q.y+.66-1.32*dip+.055*waves(vec2(q.x*18.,clockSea));
+  c=mix(deep,c,S(-.065,.065,line));
+ }
+ vec3 tone=film(c);
+ if(p<3.94){
+  // Match a veil of high-altitude moisture to the edge of the globe.
+  vec3 planet=texture(earth,gl_FragCoord.xy/res).rgb;
+  float veil=S(3.44,3.81,p)*(1.-S(3.81,3.94,p));
+  vec3 haze=mix(vec3(.24,.47,.76),vec3(.78,.89,.96),fb(r*7.+p*3.));
+  tone=mix(mix(planet,tone,S(3.58,3.94,p)),haze,veil*.77);
+ }
+ if(p>6.34){
+  float enter=S(7.,8.,p);
+  float radius=min(ar,1.)*(.005+.276*S(6.34,7.05,p))+3.*pow(enter,3.);
+  vec2 d=(q-look*.032*(1.-enter))/radius;
+  float b=length(d);
+  float f=S(6.34,6.74,p);
+  if(b<1.){
+   vec3 normal=vec3(d,sqrt(1.-b*b));
+   vec2 uv=mix(.5+d*.49*vec2(min(1.,1./ar),min(1.,ar))*(1.-b*b*.26),gl_FragCoord.xy/res,enter);
+   vec3 soul=texture(base,uv).rgb;
+   float rim=pow(1.-normal.z,2.);
+   float glint=pow(sat(dot(normal,normalize(vec3(-.435,.7,.55)))),92.);
+   soul+=(1.-enter)*(vec3(.37,.84,1.)*(rim+.11*normal.y*normal.y)+vec3(1.,.96,.81)*glint);
+   tone=mix(tone,soul,f);
+  }else tone+=vec3(.035,.24,.32)*exp(-7.*(b-1.))*f;
+ }
+ outColor=vec4(tone,1.);
+}`;
+// Wind carries beads off the breaking lip; particles follow ballistic arcs.
+const mistVertex=common+`
+out float alpha;
+void main(){
+ float id=float(gl_VertexID);
+ vec3 seed=vec3(rnd(vec2(id,1.)),rnd(vec2(id,2.)),rnd(vec2(id,3.)));
+ float age=fract(seed.x+t*(.58+.43*seed.z)+p*3.);
+ float reach=S(4.57,5.035,p)*(1.-S(5.34,5.67,p));
+ float z=.42+10.*seed.y;
+ float lip=.94+1.72*reach-.25*(1.-S(.45,.98,ar))+.53*S(5.085,5.34,p)+.18*sin((z+t*1.36+p*17.)*1.8-t);
+ vec2 pos=vec2(mix(-3.6,.19,reach),1.22+.08*sin(t))+1.18*vec2(-cos(lip),sin(lip));
+ pos+=vec2(.56+seed.z*.48,seed.z*1.64-2.5*age)*age;
+ pos-=vec2(.08*sin(t*.43)+look.x*.15,.49+24.*(1.-S(3.68,4.73,p))+.034*cos(t));
+ vec2 q=rot(.052*sin(p*4.)+.025*look.x)*pos/z+look*.075+vec2(0.,mix(.235,.018,S(4.,4.79,p)));
+ gl_Position=vec4(2.*q/vec2(ar,1.),0.,1.);
+ gl_PointSize=clamp((.45+seed.x*1.48)*res.y/(340.*z),1.,10.);
+ alpha=reach*sin(PI*age)*.56*(1.-S(5.34,5.55,p));
+}`;
+const mistFrag=`#version 300 es
+precision highp float;
+in float alpha;
+out vec4 color;
+void main(){color=vec4(vec3(.74,.95,1.),alpha*(1.-smoothstep(.04,.5,length(gl_PointCoord-.5))));}`;
+
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), canvas=$('#screen');
+const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});
+if(!gl)return;
+const names=['Galaxy','Interstellar','Solar system','Earth','Atmosphere','Ocean','Underwater','Infinity'];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), ease=(a,b,x)=>{let y=clamp((x-a)/(b-a),0,1);return y*y*(3-2*y)};
+let seed=7377;
+function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function program(v,f){
+ const id=gl.createProgram();
+ for(const [type,source] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){
+  const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){ throw Error(gl.getShaderInfoLog(s)) }
+  gl.attachShader(id,s);gl.deleteShader(s);
+ }
+ gl.linkProgram(id);if(!gl.getProgramParameter(id,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(id));
+ const u={};for(let i=0;i<gl.getProgramParameter(id,gl.ACTIVE_UNIFORMS);i++){
+  let key=gl.getActiveUniform(id,i).name;u[key]=gl.getUniformLocation(id,key);
+ }
+ return {id,u};
+}
+const sky=program(vertex,galaxy),stars=program(starVertex,starFrag),copy=program(vertex,upscale);
+function texture(i,type=gl.TEXTURE_2D){
+ let x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(type,x);
+ gl.texParameteri(type,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(type,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ return x;
+}
+texture(0,gl.TEXTURE_3D);
+gl.texImage3D(gl.TEXTURE_3D,0,gl.R8,64,64,64,0,gl.RED,gl.UNSIGNED_BYTE,Uint8Array.from({length:64**3},()=>random()*256));
+const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+const cloud=[];
+for(let i=0;i<150000;i++){
+ const field=i<15000;
+ let x,y,z;
+ if(field){x=random()*2-1;y=random()*2-1;z=random()}
+ else{
+  const r=.006+random()**1.55*1.38;
+  const a=4.65*Math.log(.14+r)+Math.floor(random()*3)*Math.PI*2/3+(random()+random()-1)*(.52+random()**5*5.);
+  x=Math.cos(a)*r;y=Math.sin(a)*r;z=(random()+random()-1)*(.063+.12*Math.exp(-r*11.));
+ }
+ cloud.push(x,y,z,+field,random()**12,random());
+}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(cloud),gl.STATIC_DRAW);cloud.length=0;
+for(let i=0;i<2;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i?2:4,gl.FLOAT,false,24,i*16)}
+gl.bindVertexArray(null);
+let p=0,time=0,speed=0,level=1;
+let lx=0,ly=0,dx=0,dy=0;
+const stage=$('#art');
+function resize(){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ const scale=Math.min(1.8,devicePixelRatio,Math.sqrt(1350000/Math.max(1,w*h)))*level;
+ canvas.width=Math.max(1,Math.round(w*scale));
+ canvas.height=Math.max(1,Math.round(h*scale));
+}
+function use({id,u}){
+ gl.useProgram(id);gl.uniform2f(u.res,width,height);gl.uniform1i(u.gas,4);
+ gl.uniform2f(u.look,lx,ly);gl.uniform1f(u.t,time);gl.uniform1f(u.p,p);
+ gl.uniform1f(u.speed,speed);gl.uniform1f(u.level,level);
+ gl.uniform1i(u.field,0);gl.uniform1i(u.land,1);gl.uniform1i(u.base,2);gl.uniform1i(u.earth,3);
+}
+function quad(prog){use(prog);gl.drawArrays(gl.TRIANGLES,0,3)}
+// In the drop, shade only texels reachable by refraction, including a filter guard.
+function lensClip(){
+ if(p<=6.34||p>7.92)return;
+ const blend=ease(7,8,p),aspect=width/height;
+ const halfX=Math.min(.5,.37*Math.min(1,1/aspect)*(1-blend)+blend*.5);
+ const halfY=Math.min(.5,.37*Math.min(1,aspect)*(1-blend)+blend*.5);
+ const x=Math.max(0,Math.floor((.5-halfX)*width)-3);
+ const y=Math.max(0,Math.floor((.5-halfY)*height)-3);
+ gl.enable(gl.SCISSOR_TEST);gl.scissor(x,y,width-2*x,height-2*y);
+}
+function drawSky(destination){
+ const ratio=clamp(.79*level,.59,.85);
+ {
+  size(ratio);gas();lensClip();quad(sky);
+  size(1);destination();lensClip();quad(copy);
+ }
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+ use(stars);gl.bindVertexArray(vao);gl.drawArrays(gl.POINTS,0,p>=1.2&&p<4?15000:level<.75?70000:level>1.2?150000:114000);
+ gl.bindVertexArray(null);gl.disable(gl.BLEND);gl.disable(gl.SCISSOR_TEST);
+}
+let solar,water,mist;
+function warm(){ if(!solar)solar=program(vertex,spaceWorld);else if(!water){water=program(vertex,ocean);mist=program(mistVertex,mistFrag);} }
+const map=texture(1);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
+const img=new Image();
+img.onload=()=>{
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,map);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+ gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ wake();
+};
+
+
+function surface(unit){
+ const tex=texture(unit),fb=gl.createFramebuffer();
+ let w=0,h=0;
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ return ()=>{
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+  if(w!==width||h!==height){
+   w=width;h=height;gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+  }
+ };
+}
+let width,height;
+function size(scale){
+ width=Math.max(1,Math.round(canvas.width*scale));height=Math.max(1,Math.round(canvas.height*scale));
+ gl.viewport(0,0,width,height);
+}
+const gas=surface(4),background=surface(2),foreground=surface(3),display=()=>gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+function render(){
+ size(1);
+ if(p>1.24&&p<3.94&&!solar)warm();if(p>3.35&&!water){if(!solar)warm();warm();}
+ const system=p>1.24&&p<3.94;
+ if(p<3.94||p>6.34){
+  drawSky(system||p>6.34?background:display);
+ }
+ if(system){
+  if(p>3.35)foreground();else display();
+  quad(solar);
+ }
+ if(p>3.35){display();quad(water);}
+ if(p>4.57&&p<5.55){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);use(mist);gl.drawArrays(gl.POINTS,0,level<.75?2100:5600);gl.disable(gl.BLEND);}
+}
+// The website owns vertical scrolling. The background has its own clock.
+const bar=$('#scenes'),toggle=$('#play'),hero=$('.hero');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let frozen=reduce.matches,inView=true,raf=0,dirty=true,previous=0,deadline=0;
+let target=0,lastInput=-10000;
+let sample=0,count=0;
+function wake(){
+ dirty=true;
+ if(inView&&!document.hidden&&!gl.isContextLost()&&!raf)raf=requestAnimationFrame(draw);
+}
+function showPlay(){
+ const label=frozen?'背景を再生':'背景を一時停止';
+ toggle.title=toggle.ariaLabel=label;
+ toggle.querySelector('path').setAttribute('d',frozen?'M6 4L20 12 6 20Z':'M8 5v14M16 5v14');
+}
+const journey=$('#journey');
+let offset=0;
+function distance(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}
+function sync(){
+ target=(clamp(scrollY/distance()*8,0,8)+offset+8)%8;
+ journey.style.setProperty('--progress',target*12.5+'%');
+ if(!raf)wake();
+}
+addEventListener('scroll',sync,{passive:true});
+addEventListener('resize',sync);sync();
+function step(dir){
+ offset=(offset+dir+8)%8;sync();
+
+}
+$('#prev').onclick=()=>step(-1);
+$('#next').onclick=()=>step(1);
+toggle.onclick=()=>{frozen=!frozen;showPlay();previous=0;wake()};
+hero.addEventListener('pointermove',e=>{
+ if(frozen||e.pointerType!=='mouse')return;
+ dx=e.clientX/innerWidth-.5;dy=.5-e.clientY/innerHeight;
+ lastInput=performance.now();
+});
+function draw(now){
+ raf=0;
+ if(!inView||document.hidden||gl.isContextLost()){previous=deadline=0;return}
+ const moving=Math.abs((target-p+12)%8-4)>.0001;
+ if(!dirty&&frozen&&!moving)return;
+ const fps=now-lastInput<670||moving?60:20;
+ if(!dirty&&now<deadline-1.4){raf=requestAnimationFrame(draw);return}
+ const dt=previous?Math.min(.15,(now-previous)/1000):0;
+ if(previous&&dt>0&&!dirty&&!frozen){
+  sample+=dt*fps;count++;
+  if(count>=40){
+   const old=level;
+   if(sample/count>1.4)level=Math.max(.52,level-.12);
+   else if(sample/count<1.07)level=Math.min(1,level+.04);
+   if(old!==level)resize();
+   count=sample=0;
+  }
+ }
+ previous=now;dirty=false;deadline=Math.max(now,Math.min(now+1000/fps,(deadline||now)+1000/fps));
+ if(!frozen){
+  time+=dt;
+  lx+=(dx-lx)*(1-Math.exp(-dt*4));ly+=(dy-ly)*(1-Math.exp(-dt*4));
+ }
+ const delta=(target-p+12)%8-4;
+ speed=Math.min(2,Math.abs(delta)*12);
+ p+=delta*(reduce.matches||Math.abs(delta)<.002?1:1-Math.exp(-dt*13));
+ p=(p+8)%8;const visible=Math.round(p)%8;
+ if(bar.dataset.scene!==String(visible)){
+  bar.dataset.scene=String(visible);
+  $('#no').textContent=String(visible+1).padStart(2,'0');
+  $('#name').textContent=names[visible].toUpperCase();
+ }
+ render();
+ bar.hidden=false;
+ if(scrollY>innerHeight&&!moving)return;
+ if(!raf&&(!frozen||Math.abs((target-p+12)%8-4)>.0001))raf=requestAnimationFrame(draw);
+}
+function visibility(){
+ if(document.hidden||!inView){cancelAnimationFrame(raf);raf=0;previous=deadline=0}
+ else wake();
+}
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;visibility()}).observe(stage);
+document.addEventListener('visibilitychange',visibility);
+new ResizeObserver(()=>{resize();sync();wake()}).observe(stage);
+canvas.addEventListener('webglcontextlost',()=>{bar.hidden=true;cancelAnimationFrame(raf)});
+addEventListener('pagehide',e=>{if(!e.persisted)gl.getExtension('WEBGL_lose_context')?.loseContext()});
+showPlay();resize();img.src=coast;wake();
+})();
+
+</script>
 <a href="https://lin.ee/RjoCIMX" target="_blank" rel="noopener" class="line-float" aria-label="LINEで相談"><span class="line-float-label">LINEで無料相談</span><svg viewBox="0 0 24 24"><path d="M19.365 9.89c.50 0 .906.408.906.91 0 .5-.406.907-.906.907H17.59v1.135h1.775c.5 0 .906.41.906.91 0 .502-.406.91-.906.91H16.68c-.5 0-.907-.408-.907-.91V8.75c0-.5.407-.91.907-.91h2.686c.5 0 .906.41.906.91 0 .503-.406.91-.906.91H17.59v1.136h1.775zm-4.123 3.78c0 .392-.252.738-.625.858-.093.03-.19.045-.285.045-.297 0-.574-.148-.738-.39l-2.753-3.745v3.232c0 .5-.406.91-.906.91-.5 0-.905-.41-.905-.91V8.75c0-.392.25-.738.622-.858.093-.03.19-.044.287-.044.297 0 .575.148.74.39l2.752 3.746V8.75c0-.5.405-.91.905-.91.5 0 .907.41.907.91v4.92zm-6.74 0c0 .5-.407.91-.907.91-.5 0-.905-.41-.905-.91V8.75c0-.5.405-.91.905-.91s.906.41.906.91v4.92zm-2.43.91H3.388c-.498 0-.905-.41-.905-.91V8.75c0-.5.407-.91.905-.91.5 0 .906.41.906.91v4.01h1.777c.5 0 .906.41.906.91 0 .503-.404.91-.905.91M12 0C5.373 0 0 4.373 0 9.765c0 4.832 4.258 8.88 10.01 9.646.39.084.92.258 1.053.592.12.303.08.78.04 1.087l-.17 1.023c-.053.303-.24 1.186 1.04.645 1.28-.54 6.887-4.055 9.396-6.943C23.115 13.91 24 11.94 24 9.765 24 4.374 18.627 0 12 0"/></svg></a>
 </body>
 </html>
