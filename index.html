@@ -178,9 +178,23 @@ body{overflow-x:clip}
 #art{position:fixed;z-index:-2}
 .hero:before{position:fixed}
 .hero-counters,.section,.sites-inner,footer,.cta-section{position:relative}
-.section{background:linear-gradient(90deg,#02050be8,#02050b92);padding-block:68px}
-.sites-section,.cta-section{background:#02050bd9}
-.service-card{background:#060d14ec}
+.section{padding-block:68px}
+.hero:before{position:absolute}
+body.deep #art{inset:0;height:100%}
+body.deep .hero:before{opacity:0}
+body.deep #art:after{content:"";position:absolute;inset:0;background:#01091630}
+.sites-section,.cta-section{background:#02050b55}
+.section,.sites-section,.cta-section{--gray:#e0eefc;text-shadow:0 1px 4px #000,0 0 10px #001326}
+.service-grid{background:transparent;gap:14px}
+.service-card,.site-card{background:linear-gradient(135deg,rgba(5,26,48,.22),rgba(3,14,30,.42));border:1px solid #85d9ff55;border-radius:12px}
+.service-card:hover,.site-card:hover{background-color:#06234329;border-color:#90e3ff99}
+.service-card p,.site-card p{font-weight:400;color:#edf6ff}
+.service-card .s-num,.s-label,.site-url{color:#8edfff}
+.s-tag{color:#abeaff;background:#00152955;border-color:#77d7ff66;font-size:11px}
+.s-icon svg{filter:drop-shadow(0 1px 4px #00132a)}
+body.bright .service-card,body.bright .site-card{background-color:#00132b55}
+body.bright .section{background:#00132933}
+
 @media(max-width:760px){.foot{bottom:15px}.hero{padding-bottom:100px}}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"RSS7 AI Works","url":"https://rss7.net","description":"AIと最新技術で、あなたのビジネスを変える。大阪発のAI×デジタル総合制作スタジオ。","address":{"@type":"PostalAddress","addressRegion":"大阪府","addressCountry":"JP"},"sameAs":["https://bitframe.rss7.net","https://kiseki.rss7.net"],"serviceType":["ホームページ制作","アプリ開発","AI動画CM制作","AI導入コンサルティング","AI自動化代行","自分史・終活ビデオ","SNS運用代行","AI楽曲制作","LINE公式設定"]}</script>
 
@@ -257,7 +271,7 @@ button.onclick=()=>setMenu(!menu.classList.contains('open'));
 document.addEventListener('click',e=>{if(!button.contains(e.target))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);button.focus()}});
 const header=document.querySelector('header');
-function scrollState(){header.classList.toggle('solid',window.scrollY>30)}
+function scrollState(){header.classList.toggle('solid',window.scrollY>30);document.body.classList.toggle('deep',scrollY>innerHeight*.83)}
 addEventListener('scroll',scrollState,{passive:true});scrollState();
 if('IntersectionObserver' in window){
  const obs=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target)}});
@@ -981,6 +995,7 @@ function draw(now){
  speed=Math.min(2,Math.abs(delta)*12);
  p+=delta*(reduce.matches||Math.abs(delta)<.002?1:1-Math.exp(-dt*13));
  p=(p+8)%8;const visible=Math.round(p)%8;
+ document.body.classList.toggle('bright',p>3.55&&p<5.8);
  if(bar.dataset.scene!==String(visible)){
   bar.dataset.scene=String(visible);
   $('#no').textContent=String(visible+1).padStart(2,'0');
