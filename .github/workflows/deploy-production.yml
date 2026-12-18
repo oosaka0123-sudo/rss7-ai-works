@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       homepage_only:
-        description: Transfer only index.html
+        description: Transfer homepage and sitemap
         type: boolean
         default: false
 
@@ -97,7 +97,7 @@ jobs:
       - name: Select homepage-only release
         run: |
           set -euo pipefail
-          if [[ "${{ inputs.homepage_only }}" == true ]] || { [[ "$GITHUB_EVENT_NAME" == workflow_run ]] && git diff --quiet HEAD^ HEAD -- . ':!index.html' ':!.github/workflows/deploy-production.yml'; }; then
+          if [[ "${{ inputs.homepage_only }}" == true ]] || { [[ "$GITHUB_EVENT_NAME" == workflow_run ]] && git diff --quiet HEAD^ HEAD -- . ':!index.html' ':!sitemap.xml' ':!.github/workflows/deploy-production.yml'; }; then
             echo "HOME_ONLY=1" >> "$GITHUB_ENV"
           fi
 
@@ -125,10 +125,14 @@ jobs:
           }
           transfer "get /index.html -o $RUNNER_TEMP/prior.html"
           test -s "$RUNNER_TEMP/prior.html"
-          if cmp -s index.html "$RUNNER_TEMP/prior.html"; then exit 0; fi
+          transfer "get /sitemap.xml -o $RUNNER_TEMP/prior.xml"
+          test -s "$RUNNER_TEMP/prior.xml"
           git show HEAD^:index.html > "$RUNNER_TEMP/expected.html"
-          diff -q --strip-trailing-cr "$RUNNER_TEMP/expected.html" "$RUNNER_TEMP/prior.html"
-          trap 'transfer "put $RUNNER_TEMP/prior.html -o /index.html"' ERR
+          cmp -s index.html "$RUNNER_TEMP/prior.html" || diff -q --strip-trailing-cr "$RUNNER_TEMP/expected.html" "$RUNNER_TEMP/prior.html"
+          git show HEAD^:sitemap.xml > "$RUNNER_TEMP/expected.xml"
+          cmp -s sitemap.xml "$RUNNER_TEMP/prior.xml" || diff -q --strip-trailing-cr "$RUNNER_TEMP/expected.xml" "$RUNNER_TEMP/prior.xml"
+          trap 'transfer "put $RUNNER_TEMP/prior.xml -o /sitemap.xml"; transfer "put $RUNNER_TEMP/prior.html -o /index.html"' ERR
+          transfer "put sitemap.xml -o /sitemap.xml"
           transfer "put index.html -o /index.html"
           for i in 1 2 3 4; do
             if curl -fsS "https://rss7.net/?release=$DEPLOY_SHA-$i" | cmp -s index.html -; then exit 0; fi
