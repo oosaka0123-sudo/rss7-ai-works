@@ -5,6 +5,11 @@ on:
     workflows: ["Site quality checks"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      homepage_only:
+        description: Transfer homepage and sitemap
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -83,12 +88,60 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ env.DEPLOY_SHA }}
+          fetch-depth: 2
           persist-credentials: false
 
       - name: Install deployment tools
         run: sudo apt-get update && sudo apt-get install -y lftp php-cli
 
+      - name: Select homepage-only release
+        run: |
+          set -euo pipefail
+          if [[ "${{ inputs.homepage_only }}" == true ]] || { [[ "$GITHUB_EVENT_NAME" == workflow_run ]] && git diff --quiet HEAD^ HEAD -- . ':!index.html' ':!sitemap.xml' ':!.github/workflows/deploy-production.yml'; }; then
+            echo "HOME_ONLY=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Upload and verify homepage only
+        if: env.HOME_ONLY == '1'
+        env:
+          DEPLOY_HOST: ${{ secrets.LOLIPOP_FTP_HOST }}
+          DEPLOY_USER: ${{ secrets.LOLIPOP_FTP_USER }}
+          DEPLOY_PASSWORD: ${{ secrets.LOLIPOP_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [[ "$DEPLOY_DIR" == "/" && "${SITE_URL%/}" == https://rss7.net ]]
+          transfer() {
+            lftp <<LFTP
+          set cmd:fail-exit yes
+          set net:max-retries 2
+          set net:timeout 20
+          set ssl:verify-certificate yes
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          open -u "$DEPLOY_USER","$DEPLOY_PASSWORD" "$DEPLOY_SCHEME://$DEPLOY_HOST:$DEPLOY_PORT"
+          $1
+          bye
+          LFTP
+          }
+          transfer "get /index.html -o $RUNNER_TEMP/prior.html"
+          test -s "$RUNNER_TEMP/prior.html"
+          transfer "get /sitemap.xml -o $RUNNER_TEMP/prior.xml"
+          test -s "$RUNNER_TEMP/prior.xml"
+          git show HEAD^:index.html > "$RUNNER_TEMP/expected.html"
+          cmp -s index.html "$RUNNER_TEMP/prior.html" || diff -q --strip-trailing-cr "$RUNNER_TEMP/expected.html" "$RUNNER_TEMP/prior.html"
+          git show HEAD^:sitemap.xml > "$RUNNER_TEMP/expected.xml"
+          cmp -s sitemap.xml "$RUNNER_TEMP/prior.xml" || diff -q --strip-trailing-cr "$RUNNER_TEMP/expected.xml" "$RUNNER_TEMP/prior.xml"
+          trap 'transfer "put $RUNNER_TEMP/prior.xml -o /sitemap.xml"; transfer "put $RUNNER_TEMP/prior.html -o /index.html"' ERR
+          transfer "put sitemap.xml -o /sitemap.xml"
+          transfer "put index.html -o /index.html"
+          for i in 1 2 3 4; do
+            if curl -fsS "https://rss7.net/?release=$DEPLOY_SHA-$i" | cmp -s index.html -; then exit 0; fi
+            sleep 4
+          done
+          false
+
       - name: Ensure server-only API config exists
+        if: env.HOME_ONLY != '1'
         shell: bash
         env:
           DEPLOY_HOST: ${{ secrets.LOLIPOP_FTP_HOST }}
@@ -175,6 +228,7 @@ jobs:
           echo "Created missing server-only API config without committing or logging secret values."
 
       - name: Upload validated site
+        if: env.HOME_ONLY != '1'
         shell: bash
         env:
           DEPLOY_HOST: ${{ secrets.LOLIPOP_FTP_HOST }}
@@ -202,6 +256,7 @@ jobs:
           LFTP
 
       - name: Verify production
+        if: env.HOME_ONLY != '1'
         shell: bash
         run: |
           set -euo pipefail
